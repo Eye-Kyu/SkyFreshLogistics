@@ -6,10 +6,10 @@ export const site = {
   fullName: "Bravair Logistics Limited",
   tagline: "From farm to global market: fresh, fast, and flawlessly coordinated.",
   shortTagline: "Fresh. Fast. Reliable.",
-  phone: "+254 700 000 000", // [P]
-  hotline: "+254 700 111 222", // [P] 24/7 cargo hotline
-  email: "info@bravairlogistics.com",
-  quoteEmail: "quotes@bravairlogistics.com",
+  phone: "+254 702 023 121",
+  hotline: "+254 702 023 121", // 24/7 cargo hotline
+  email: "hello@bravair.com",
+  quoteEmail: "hello@bravair.com",
   address: "Airport North Road, Utawala, Nairobi, Kenya", // [P]
   hours: "Mon-Fri, 8:00-18:00 EAT (hotline is 24/7)", // [P]
   social: {

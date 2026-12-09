@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { primaryNav, site } from "@/data/site";
+import { ThemeToggle } from "./ThemeToggle";
 
 // Three-part slab: the wordmark, the site's real destinations (the two groups
 // open as disclosure menus, by click or keyboard), and the hotline beside the
@@ -116,6 +117,7 @@ export function Header() {
             24/7 cargo hotline
             <b>{site.hotline}</b>
           </a>
+          <ThemeToggle />
           <Link href="/contact" className="btn">
             Get a quote
           </Link>
