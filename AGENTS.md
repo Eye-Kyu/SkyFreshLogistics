@@ -19,7 +19,7 @@ separate project.
 
 Every placeholder is marked `[P]` in the data files and inline in a few components.
 
-- `src/data/site.ts` — real phone numbers, hotline, office address, map embed URL, and
+- `src/data/site.ts` — office address, map embed URL, and
   social profile URLs. The company name and email addresses are final.
 - `src/data/trust.ts` — real testimonials, certification and partner logos, verified
   stats, a real case study.

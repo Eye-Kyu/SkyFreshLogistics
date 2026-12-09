@@ -1,5 +1,5 @@
 /* Hallmark · shape: Counter Desk (product-led, the live estimate as the hero) · genre: modern-minimal · theme: brand · redesign: full
- * paper: oklch(99.2% 0.002 265) · accent: oklch(66% 0.166 143) · display: Fraunces · body: Manrope · hero: Counter (/), Banner (/about, /services, /horticulture, /floriculture, /how-it-works, /trust, /farmer-sourcing, /faq, /contact, /privacy, /terms), Corridor (404) · nav: three-part slab with disclosure menus, hides on scroll down · footer: mast, the wordmark over index columns · signature: the live freight estimate priced from the rate engine, in the hero
+ * paper: oklch(99.2% 0.002 265) · accent: oklch(66% 0.166 143) · display: Montserrat · subhead (.lead): Lora · body: Hind Madurai (Fontjoy pairing) · theme: light + dark via light-dark() tokens · hero: Counter (/), Banner (/about, /services, /horticulture, /floriculture, /how-it-works, /trust, /farmer-sourcing, /faq, /contact, /privacy, /terms), Corridor (404) · nav: three-part slab with disclosure menus, hides on scroll down · footer: mast, the wordmark over index columns · signature: the live freight estimate priced from the rate engine, in the hero
  * axes: light/roman-serif/chromatic-green · posture: Committed (the navy field carries the hero and bands; leaf green is the one signal) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, thirteen pages share one system so a few compositions repeat across routes; each page varies its order and leads with its own content */
 /* Hallmark · dismissed F4 · the second filled recipe is the pressed state of a filter, not a button competing with the primary */
@@ -75,6 +75,7 @@
   .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
   .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-height); }
   .nav__brand { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); font: 600 var(--text-lg)/1 var(--font-display); }
+  .nav__brand img { border-radius: 6px; }
   .nav__brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
   .nav__links { display: flex; align-items: center; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; }
   .nav__link { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-control); background: none; color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
@@ -95,6 +96,15 @@
   .nav__hotline:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
   .nav__toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
   .nav__toggle:hover { background: var(--color-paper-2); }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+  .theme-toggle:hover { background: var(--color-paper-2); }
+  .theme-toggle__sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle__sun { display: block; }
+  :root[data-theme="dark"] .theme-toggle__moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle__sun { display: block; }
+    :root:not([data-theme="light"]) .theme-toggle__moon { display: none; }
+  }
   .nav__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .nav__sheet { border-top: 1px solid var(--color-rule); background: var(--color-paper); padding-block: var(--space-md) var(--space-lg); }
   .nav__sheet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); }

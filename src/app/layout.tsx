@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { fontDisplay, fontSans } from "./fonts";
+import { fontDisplay, fontSans, fontSub } from "./fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/motion/Motion";
@@ -27,6 +27,17 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f1c" },
+  ],
+};
+
+// Applies a saved light/dark choice before first paint so there is no flash.
+// With no saved choice the page follows the OS (see tokens.css).
+const themeGuard = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();`;
+
 // Adds `.js` before first paint so reveal styles only apply when script runs.
 // If the motion runtime has not started within 2.5s, `.motion-off` shows
 // everything, so a failed bundle never leaves the page blank.
@@ -34,8 +45,9 @@ const motionGuard = `(function(){var d=document.documentElement;d.classList.add(
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fontDisplay.variable} ${fontSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fontDisplay.variable} ${fontSub.variable} ${fontSans.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeGuard }} />
         <script dangerouslySetInnerHTML={{ __html: motionGuard }} />
       </head>
       <body>
